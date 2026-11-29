@@ -138,6 +138,31 @@ a:hover .logo-svg .bk2,.hero-logo:hover .bk2{transform:rotate(12deg)}
 .tile b{display:block;font:700 19px/1.4 var(--round);color:var(--ink)}
 .tile .badge{position:absolute;top:12px;right:12px;z-index:4;background:var(--olive);color:#fff;font:700 12px var(--sans);border-radius:999px;padding:3px 10px}
 .tile.hide{display:none}
+/* ---------- رف المعلّمات: حكايات تربّي ---------- */
+#teachers{background:var(--sandbg,#f4e8d8)}
+#teachers .tin{padding:46px 0 52px}
+#teachers .tq{background:transparent}
+.tval{position:absolute;z-index:4;bottom:12px;right:-4px;background:#fff;color:var(--ink);font:700 12.5px/1 var(--round);padding:6px 10px 5px 12px;box-shadow:0 3px 6px rgba(0,0,0,.15)}
+.who{display:inline-block;margin-top:4px;font:600 12.5px var(--sans);background:#fff;border-radius:999px;padding:2px 10px;color:var(--ink)}
+#teachers .tile .box{background:rgba(255,255,255,.55)}
+#teachers .lead{max-width:620px;margin:6px 0 18px;color:#6b5546}
+/* بعد القصة */
+.after{margin:0 0 16px;text-align:right}
+.after .atabs{display:flex;gap:6px;margin-bottom:12px}
+.after .atabs button{flex:1;border:0;border-radius:12px;padding:9px 6px;background:var(--mint,#cfe3e2);color:var(--sea);font:700 14.5px var(--round);cursor:pointer}
+.after .atabs button[aria-selected=true]{background:var(--sea);color:#fff}
+.after .log{display:flex;flex-direction:column;gap:8px;min-height:120px}
+.after .b1{align-self:flex-start;max-width:88%;background:var(--mint,#cfe3e2);border-radius:16px 16px 16px 4px;padding:8px 12px;font:600 15px/1.6 var(--round);color:#0d3c42;animation:rise .35s}
+.after .b2{align-self:flex-end;max-width:88%;background:#fff3d6;border-radius:16px 16px 4px 16px;padding:8px 12px;font:600 14.5px/1.6 var(--sans);animation:rise .35s}
+.after .reps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;justify-content:flex-start}
+.after .reps button{border:2px solid #ffcf6e;background:#fff;border-radius:999px;padding:7px 12px;font:700 13.5px var(--round);cursor:pointer;color:var(--ink)}
+.after .reps button.v{border-color:var(--coral);color:var(--coral2,#c9694c)}
+.after .scn{font:800 16.5px/1.5 var(--round);color:#0d3c42;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.after .ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.after .ch button{border:3px solid transparent;background:#fff;border-radius:14px;padding:10px;font:700 14px/1.5 var(--round);cursor:pointer;color:var(--ink)}
+.after .ch button.good{border-color:#5fae7a;background:#e8f6ec}.after .ch button.bad{border-color:var(--coral);background:#fdecea}
+.after .fb{min-height:22px;font:600 14px var(--sans);margin-top:6px}
+.after .nx{margin-top:6px}
 
 /* ---------- PUZZLE ---------- */
 .puzzle-sec{background:var(--denim);padding:90px 0 100px;overflow:hidden}
@@ -457,6 +482,17 @@ footer{background:var(--sandbg)}
   </div>
 </section>
 
+<!-- ================= رف المعلّمات ================= -->
+<section id="teachers">
+  <div class="quilt tq" aria-hidden="true"></div>
+  <div class="wrap tin">
+    <div class="kicker">بأقلام معلّماتنا</div><h2 class="h2">حكايات تربّي</h2>
+    <p class="lead">قصص قصيرة تحمل درسًا لطيفًا، تُقرأ في الصف أو في البيت، وتنتهي بحوار مع أبطالها ومواقف «ماذا لو…؟».</p>
+    <div class="shelf" id="tshelf"></div>
+  </div>
+  <div class="quilt tq" aria-hidden="true"></div>
+</section>
+
 <!-- ================= PUZZLE (identity words) ================= -->
 <section class="puzzle-sec" id="about">
   <span class="dot" style="width:110px;height:110px;background:var(--butter);top:50px;right:14%"></span>
@@ -621,6 +657,27 @@ const BOOKS = [
     blurb:"إجازة مليئة بالفرح والعادات العُمانية الجميلة، يحتفل فيها الأطفال بالوطن مع العائلة.",
     quote:"قَضَوا أَوْقاتًا جَميلَةً مَعًا، وَصَنَعوا ذِكْرى لا تُنسى." },
 ];
+/* رف المعلّمات: قصص تربوية، بعد كل قصة حوار و«ماذا لو…؟» */
+const TBOOKS = [
+  { id:"lisan", title:"اللسان ذو الرائحة", author:"أ. بدرية بنت حمد المسرورية", pages:17, flat:true, ratio:.6986, val:"الكلمة الطيبة", tag:"الكلمة الطيبة", teacher:true,
+    ratios:[.6986, ...Array(15).fill(1.3979), .6993],
+    blurb:"لِلِسانٍ ثَرْثارٍ بَيْتٌ نَظيفٌ وَجيرانٌ مِنَ الأَسْنانِ البَيْضاءِ؛ في الصَّباحِ نُكاتٌ تُضْحِكُهُمْ، وَفي المَساءِ حِكاياتٌ تَجْمَعُهُمْ حَوْلَهُ. وَذاتَ يَوْمٍ قَرَّرَ اللِّسانُ أَنْ يَتَغَيَّرَ… فَهَلْ أَعْجَبَ الأَسْنانَ ما قَرَّرَهُ؟ وَماذا حَلَّ بِالبَيْتِ الَّذي كانَ يَضِجُّ بِالضَّحِكِ؟",
+    quote:"وَقَرَّرَ أَخيرًا أَنْ يَتْرُكَ سوءَ الحَديثِ مَعَ الآخَرينَ، وَأَنْ يَكونَ طَيِّبَ الكَلامِ.",
+    hero:"اللسان",
+    talk:[
+      {q:"مرحبًا! أنا اللسان. هل تذكر كيف كنتُ أُسعد جيراني الأسنان في أول القصة؟", r:["بالنكات والحكايات","بالصراخ عليهم"], ok:0, y:"نعم! كانوا يتحلّقون حولي كل مساء.", n:"لا، الصراخ جاء بعد ذلك… في البداية كنت أُضحكهم بالنكات والحكايات."},
+      {q:"لماذا رحلت الأسنان عنّي واحدةً بعد أخرى؟", r:["لأنني صرت أصرخ وأشتم","لأنها ملّت من نكاتي"], ok:0, y:"صحيح… كلماتي القاسية أبعدتهم عني.", n:"لم تملّ من نكاتي؛ بل جرحتها كلماتي القاسية فابتعدت."},
+      {q:"تغيّرت رائحتي حين ساء كلامي. ماذا تقصد الكاتبة بالرائحة؟", r:["الكلام السيئ يُبعد الناس كما تُبعدهم الرائحة الكريهة","أنني نسيت تنظيف أسناني"], ok:0, y:"أحسنت! الكلمة السيئة لها «رائحة» ينفر منها الجميع.", n:"فكرة طريفة! لكن الكاتبة تقصد أن الكلام السيئ يُبعد الناس كما تُبعدهم الرائحة الكريهة."},
+      {q:"للكلمة الطيبة صدًى يعود إلينا. ما الكلمة الطيبة التي قلتها اليوم؟", r:["شكرًا","من فضلك","أحسنت"], ok:-1, y:"كلمة جميلة! سيعود إليك صداها."}
+    ],
+    bye:"شكرًا لأنك تحاورت معي! سأتذكّرك كلما اخترت كلمة طيبة 🌸",
+    whatif:[
+      {s:"ماذا لو أخذ زميلك قلمك دون أن يستأذن؟", a:["أقول بهدوء: أرجو أن تستأذن في المرة القادمة","أصرخ عليه وأناديه بلقب سيئ"], ok:0, y:"✓ أحسنت! الكلمة الهادئة تحلّ المشكلة وتحفظ الصداقة.", n:"فكّر مرة أخرى: الصراخ والألقاب تجرح… تذكّر ماذا حدث للسان."},
+      {s:"ماذا لو خسر فريقك في المباراة؟", a:["أنت السبب!","لعبنا جيدًا، وسنحاول مرة أخرى"], ok:1, y:"✓ رائع! الكلمة الطيبة تقوّي الفريق.", n:"هذه الكلمة تجرح زميلك وتفرّق الفريق. ما الأجمل أن تقول؟"},
+      {s:"ماذا لو سمعت زميلك يسخر من طالب جديد؟", a:["كلماتك تجرحه، تعالَ نرحّب به","أضحك معه"], ok:0, y:"✓ ممتاز! أنت تختار أن تكون صوتًا طيبًا.", n:"الضحك مع الساخر يزيد الجرح. ماذا تقول بدل ذلك؟"},
+      {s:"ماذا لو قلتَ لأخيك كلمة جارحة؟", a:["أسكت كأن شيئًا لم يحدث","أعتذر له وأقول كلمة طيبة"], ok:1, y:"✓ أحسنت! الاعتذار يمحو أثر الكلمة الجارحة.", n:"السكوت لا يُصلح ما انكسر. ماذا فعل اللسان في النهاية؟"}
+    ] },
+];
 const TAGCOL = { "خيال":"#e98b6d", "مغامرة":"#ffcf6e", "صداقة":"#9cc5c0", "وطني":"#d49248", "أسرة":"#e6bbcc" };
 const PALETTE = [
   ["زبدة","#ffdd95"],["مشمش","#f1bd81"],["خزامى","#e6bbcc"],["ضباب","#b9c7d0"],["بحر","#788fb1","#fff"],
@@ -717,6 +774,17 @@ function renderShelf(){
   setFilter(curTag);
 }
 
+function renderTShelf(){
+  const done = store.get("done", {}), sh = $("#tshelf"); if (!sh) return; sh.innerHTML = "";
+  TBOOKS.forEach(b => {
+    const el = document.createElement("button"); el.className = "tile";
+    el.innerHTML = `<div class="box">${done[b.id] ? '<span class="badge">★ قرأتُها</span>' : ""}${coverBox(b).replace('</div>', '<span class="tval">' + b.val + '</span></div>')}</div><div class="plank"></div>
+      <div class="meta"><b>${b.title}</b><span class="who">✎ ${b.author}</span>${scoreLine(b)}</div>`;
+    el.onclick = () => openSheet(b);
+    sh.appendChild(el);
+  });
+}
+
 /* puzzle */
 (function(){
   const P = [
@@ -794,7 +862,7 @@ function openSheet(b){
   const L = lastT(b), prog = store.get("prog", {})[b.id] || 0, mid = prog > 0 && prog < L, my = store.get("stars", {})[b.id] || 0;
   const cv = $("#scv"); cv.style.aspectRatio = b.ratio; cv.style.width = b.ratio >= .9 ? "100%" : (b.ratio * 300) + "px"; cv.style.maxWidth = "100%"; if (!(window.CSS && CSS.supports && CSS.supports("aspect-ratio","1"))) cv.style.height = (cv.offsetWidth || (b.ratio >= .9 ? 300 : b.ratio*300)) / b.ratio + "px";
   $("#simg").src = coverSrc(b); $("#simg").alt = "غلاف " + b.title;
-  $("#stag").textContent = b.tag; $("#stag").style.setProperty("--c", TAGCOL[b.tag]);
+  $("#stag").textContent = b.tag; $("#stag").style.setProperty("--c", TAGCOL[b.tag] || "#c99556");
   $("#stitle").textContent = b.title; $("#sby").textContent = "تأليف: " + b.author;
   $("#smeta").innerHTML = `<span>📄 ${AR(b.sheets || b.pages)} صفحة</span><span>⏱ نحو ${AR(Math.max(3, Math.round((b.sheets || b.pages)*0.6)))} دقائق</span>`;
   $("#srate").innerHTML = my ? `تقييمك: ${[1,2,3,4,5].map(i => star(i <= my)).join("")}` : "";
@@ -1122,12 +1190,38 @@ function finish(){
   trackRead(b, "done");
   $("#rDone").classList.add("on"); confetti(); cheer();
   $("#rForm").innerHTML = "";
+  afterStory(b);
   const stars = store.get("stars", {}), wrap = $("#rStars"); wrap.innerHTML = ""; $("#rMsg").textContent = stars[b.id] ? MSG[stars[b.id]] : "";
   for (let i = 1; i <= 5; i++){
     const s = document.createElement("button"); s.innerHTML = star(i <= (stars[b.id] || 0)); s.setAttribute("aria-label", AR(i) + " نجوم");
     s.onclick = () => { [...wrap.children].forEach((c,j) => c.querySelector(".hstar").classList.toggle("on", j < i)); stars[b.id] = i; store.set("stars", stars); $("#rMsg").textContent = MSG[i]; pop(i); showForm($("#rForm"), b, i, true); };
     wrap.appendChild(s);
   }
+}
+/* بعد القصة (رف المعلّمات): حوار مع البطل، و«ماذا لو…؟» */
+function afterStory(b){
+  let box = $("#rAfter");
+  if (!box){ box = document.createElement("div"); box.id = "rAfter"; box.className = "after"; $("#doneTitle").insertAdjacentElement("afterend", box); }
+  if (!b.talk){ box.innerHTML = ""; box.style.display = "none"; return; }
+  box.style.display = "";
+  box.innerHTML = `<div class="atabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="d">💬 نتحاور مع ${b.hero}</button><button type="button" role="tab" aria-selected="false" data-t="w">🤔 ماذا لو…؟</button></div>
+    <div class="pd"><div class="log"></div><div class="reps"></div></div><div class="pw" hidden><div class="scn"></div><div class="ch"></div><div class="fb"></div><button type="button" class="btn soft nx" hidden>الموقف التالي ←</button></div>`;
+  const q = s => box.querySelector(s);
+  box.querySelectorAll(".atabs button").forEach(t => t.onclick = () => { box.querySelectorAll(".atabs button").forEach(x => x.setAttribute("aria-selected", String(x === t))); q(".pd").hidden = t.dataset.t !== "d"; q(".pw").hidden = t.dataset.t !== "w"; });
+  let k = 0; const bub = (c, t) => { const d = document.createElement("div"); d.className = c; d.textContent = t; q(".log").appendChild(d); };
+  const step = () => { const reps = q(".reps"); reps.innerHTML = "";
+    if (k >= b.talk.length){ bub("b1", b.bye); const a = document.createElement("button"); a.className = "v"; a.textContent = "من البداية"; a.onclick = () => { k = 0; q(".log").innerHTML = ""; step(); }; reps.appendChild(a); return; }
+    const it = b.talk[k]; bub("b1", it.q);
+    it.r.concat(["🎤 سأجيب بصوتي"]).forEach((t, i) => { const v = i === it.r.length, btn = document.createElement("button"); btn.textContent = t; if (v) btn.className = "v";
+      btn.onclick = () => { reps.innerHTML = ""; bub("b2", v ? "(أجاب بصوته)" : t); setTimeout(() => { bub("b1", (it.ok < 0 || v || i === it.ok) ? it.y : it.n); k++; setTimeout(step, 700); }, 450); };
+      reps.appendChild(btn); }); };
+  step();
+  let w = 0; const show = () => { const it = b.whatif[w]; q(".scn").textContent = AR(w + 1) + ". " + it.s; q(".fb").textContent = ""; q(".nx").hidden = true;
+    q(".ch").innerHTML = it.a.map((t, i) => `<button type="button" data-i="${i}">${t}</button>`).join("");
+    q(".ch").querySelectorAll("button").forEach(btn => btn.onclick = () => { q(".ch").querySelectorAll("button").forEach(x => x.className = ""); const ok = +btn.dataset.i === it.ok;
+      btn.className = ok ? "good" : "bad"; q(".fb").style.color = ok ? "#2f8a4a" : "#c9694c"; q(".fb").textContent = ok ? it.y : it.n; if (ok) q(".nx").hidden = false; });
+    q(".nx").textContent = w < b.whatif.length - 1 ? "الموقف التالي ←" : "من البداية ↺"; };
+  q(".nx").onclick = () => { w = (w + 1) % b.whatif.length; show(); }; show();
 }
 $("#rAgain").onclick = () => { $("#rDone").classList.remove("on"); jump(0); };
 function confetti(){
@@ -1199,7 +1293,8 @@ stage.addEventListener("pointerdown", e => { if (e.pointerType === "touch") retu
 stage.addEventListener("pointerup", e => { if (e.pointerType === "touch") return; swipeEnd(bx(e), by(e)); });
 let rt; addEventListener("resize", () => { setVP(); if (!reader.classList.contains("on")) return; clearTimeout(rt); rt = setTimeout(() => { layout(); render(true); }, 120); });
 
-renderShelf();
+renderShelf(); renderTShelf();
+document.querySelectorAll('#teachers .tq').forEach(q => q.innerHTML = $('#quilt').innerHTML);
 const m = location.hash.match(/^#read\/(\w+)/);
 if (m){ const b = BOOKS.find(x => x.id === m[1]); if (b){ history.replaceState(null, "", location.pathname); openReader(b, 0); } }
 </script>
