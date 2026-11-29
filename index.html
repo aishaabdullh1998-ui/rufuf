@@ -1306,7 +1306,7 @@ let rt; addEventListener("resize", () => { setVP(); if (!reader.classList.contai
 renderShelf(); renderTShelf();
 document.querySelectorAll('#teachers .tq').forEach(q => q.innerHTML = $('#quilt').innerHTML);
 const m = location.hash.match(/^#read\/(\w+)/);
-if (m){ const b = BOOKS.find(x => x.id === m[1]); if (b){ history.replaceState(null, "", location.pathname); openReader(b, 0); } }
+if (m){ const b = BOOKS.concat(TBOOKS).find(x => x.id === m[1]); if (b){ history.replaceState(null, "", location.pathname); openReader(b, 0); } }
 </script>
 </body>
 </html>
