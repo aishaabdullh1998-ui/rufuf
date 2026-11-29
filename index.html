@@ -140,7 +140,8 @@ a:hover .logo-svg .bk2,.hero-logo:hover .bk2{transform:rotate(12deg)}
 .tile.hide{display:none}
 /* ---------- رف المعلّمات: حكايات تربّي ---------- */
 #teachers{background:var(--sandbg,#f4e8d8)}
-#teachers .tin{padding:46px 0 52px}
+#teachers .tin{padding-top:46px;padding-bottom:52px}
+#teachers .kicker{display:block;margin-bottom:2px}
 #teachers .tq{background:transparent}
 .tval{position:absolute;z-index:4;bottom:12px;right:-4px;background:#fff;color:var(--ink);font:700 12.5px/1 var(--round);padding:6px 10px 5px 12px;box-shadow:0 3px 6px rgba(0,0,0,.15)}
 .who{display:inline-block;margin-top:4px;font:600 12.5px var(--sans);background:#fff;border-radius:999px;padding:2px 10px;color:var(--ink)}
@@ -311,6 +312,10 @@ footer{background:var(--sandbg)}
 .reader.rot .ib.phone-only{display:grid;background:var(--butter)}
 .stage{position:relative;flex:1;display:flex;overflow:auto;z-index:2;min-height:0;touch-action:pan-x pan-y pinch-zoom;user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
 .book3d{position:relative;margin:auto;flex:none;transition:transform .8s cubic-bezier(.45,.05,.25,1)}
+.book3d.spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:14%;transform:translateX(-50%);z-index:6;pointer-events:none;border-radius:2px;
+  background:linear-gradient(90deg,transparent 0,rgba(0,0,0,.06) 30%,rgba(0,0,0,.22) 47%,rgba(0,0,0,.34) 50%,rgba(255,255,255,.18) 51.5%,rgba(0,0,0,.08) 62%,transparent 100%)}
+.done .card.talking>p,.done .card.talking>#rStars,.done .card.talking>#rMsg,.done .card.talking>#rForm,.done .card.talking>.row{display:none}
+.after .torate{display:block;margin:14px auto 0}
 .leaf{position:absolute;top:0;left:0;height:100%;transform-style:preserve-3d;transform-origin:100% 50%;transition:transform 1s cubic-bezier(.45,.05,.3,1)}
 .leaf .face{position:absolute;top:0;right:0;bottom:0;left:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fffdf8}
 .leaf .face img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
@@ -659,7 +664,7 @@ const BOOKS = [
 ];
 /* رف المعلّمات: قصص تربوية، بعد كل قصة حوار و«ماذا لو…؟» */
 const TBOOKS = [
-  { id:"lisan", title:"اللسان ذو الرائحة", author:"أ. بدرية بنت حمد المسرورية", pages:17, flat:true, ratio:.6986, val:"الكلمة الطيبة", tag:"الكلمة الطيبة", teacher:true,
+  { id:"lisan", title:"اللسان ذو الرائحة", author:"أ. بدرية بنت حمد المسرورية", pages:17, flat:true, ratio:.6986, v:2, val:"الكلمة الطيبة", short:"أ. بدرية المسرورية", tag:"الكلمة الطيبة", teacher:true,
     ratios:[.6986, ...Array(15).fill(1.3979), .6993],
     blurb:"لِلِسانٍ ثَرْثارٍ بَيْتٌ نَظيفٌ وَجيرانٌ مِنَ الأَسْنانِ البَيْضاءِ؛ في الصَّباحِ نُكاتٌ تُضْحِكُهُمْ، وَفي المَساءِ حِكاياتٌ تَجْمَعُهُمْ حَوْلَهُ. وَذاتَ يَوْمٍ قَرَّرَ اللِّسانُ أَنْ يَتَغَيَّرَ… فَهَلْ أَعْجَبَ الأَسْنانَ ما قَرَّرَهُ؟ وَماذا حَلَّ بِالبَيْتِ الَّذي كانَ يَضِجُّ بِالضَّحِكِ؟",
     quote:"وَقَرَّرَ أَخيرًا أَنْ يَتْرُكَ سوءَ الحَديثِ مَعَ الآخَرينَ، وَأَنْ يَكونَ طَيِّبَ الكَلامِ.",
@@ -779,7 +784,7 @@ function renderTShelf(){
   TBOOKS.forEach(b => {
     const el = document.createElement("button"); el.className = "tile";
     el.innerHTML = `<div class="box">${done[b.id] ? '<span class="badge">★ قرأتُها</span>' : ""}${coverBox(b).replace('</div>', '<span class="tval">' + b.val + '</span></div>')}</div><div class="plank"></div>
-      <div class="meta"><b>${b.title}</b><span class="who">✎ ${b.author}</span>${scoreLine(b)}</div>`;
+      <div class="meta"><b>${b.title}</b><span class="who">✎ ${b.short || b.author}</span>${scoreLine(b)}</div>`;
     el.onclick = () => openSheet(b);
     sh.appendChild(el);
   });
@@ -1049,7 +1054,7 @@ function slotsOf(b){
 }
 const lastT = b => b.flat ? b.pages - 1 : slotsOf(b).length / 2;
 function build(){
-  book3d.classList.toggle("flat", !!R.book.flat);
+  book3d.classList.toggle("flat", !!R.book.flat); book3d.classList.remove("spread");
   book3d.classList.remove("fading");
   book3d.querySelectorAll(".leaf,.edge,.fv").forEach(l => l.remove());
   R.leaves = [];
@@ -1079,6 +1084,7 @@ function layout(){
   const W = stage.clientWidth - (small ? 8 : 150), H = stage.clientHeight - (small ? 8 : 16);
   if (R.book.flat){
     const a = R.book.ratios[R.turned], ph = Math.min(H, W / a) * R.z;
+    book3d.classList.toggle("spread", a > 1.05);
     book3d.style.width = ph * a + "px"; book3d.style.height = ph + "px";
     $("#zOut").disabled = R.z <= 1; $("#zFit").classList.toggle("off", R.z === 1);
     return;
@@ -1202,15 +1208,19 @@ function finish(){
 function afterStory(b){
   let box = $("#rAfter");
   if (!box){ box = document.createElement("div"); box.id = "rAfter"; box.className = "after"; $("#doneTitle").insertAdjacentElement("afterend", box); }
-  if (!b.talk){ box.innerHTML = ""; box.style.display = "none"; return; }
-  box.style.display = "";
+  const card = $("#rDone .card");
+  if (!b.talk){ box.innerHTML = ""; box.style.display = "none"; card.classList.remove("talking"); return; }
+  box.style.display = ""; card.classList.add("talking");
   box.innerHTML = `<div class="atabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="d">💬 نتحاور مع ${b.hero}</button><button type="button" role="tab" aria-selected="false" data-t="w">🤔 ماذا لو…؟</button></div>
-    <div class="pd"><div class="log"></div><div class="reps"></div></div><div class="pw" hidden><div class="scn"></div><div class="ch"></div><div class="fb"></div><button type="button" class="btn soft nx" hidden>الموقف التالي ←</button></div>`;
+    <div class="pd"><div class="log"></div><div class="reps"></div></div><div class="pw" hidden><div class="scn"></div><div class="ch"></div><div class="fb"></div><button type="button" class="btn soft nx" hidden>الموقف التالي ←</button></div>
+    <button type="button" class="btn torate" hidden>التالي: قيّم القصة ⭐</button>`;
   const q = s => box.querySelector(s);
+  const ready = () => { q(".torate").hidden = false; };
+  q(".torate").onclick = () => { card.classList.remove("talking"); box.style.display = "none"; card.scrollTop = 0; };
   box.querySelectorAll(".atabs button").forEach(t => t.onclick = () => { box.querySelectorAll(".atabs button").forEach(x => x.setAttribute("aria-selected", String(x === t))); q(".pd").hidden = t.dataset.t !== "d"; q(".pw").hidden = t.dataset.t !== "w"; });
   let k = 0; const bub = (c, t) => { const d = document.createElement("div"); d.className = c; d.textContent = t; q(".log").appendChild(d); };
   const step = () => { const reps = q(".reps"); reps.innerHTML = "";
-    if (k >= b.talk.length){ bub("b1", b.bye); const a = document.createElement("button"); a.className = "v"; a.textContent = "من البداية"; a.onclick = () => { k = 0; q(".log").innerHTML = ""; step(); }; reps.appendChild(a); return; }
+    if (k >= b.talk.length){ bub("b1", b.bye); ready(); const a = document.createElement("button"); a.className = "v"; a.textContent = "من البداية"; a.onclick = () => { k = 0; q(".log").innerHTML = ""; step(); }; reps.appendChild(a); return; }
     const it = b.talk[k]; bub("b1", it.q);
     it.r.concat(["🎤 سأجيب بصوتي"]).forEach((t, i) => { const v = i === it.r.length, btn = document.createElement("button"); btn.textContent = t; if (v) btn.className = "v";
       btn.onclick = () => { reps.innerHTML = ""; bub("b2", v ? "(أجاب بصوته)" : t); setTimeout(() => { bub("b1", (it.ok < 0 || v || i === it.ok) ? it.y : it.n); k++; setTimeout(step, 700); }, 450); };
@@ -1219,7 +1229,7 @@ function afterStory(b){
   let w = 0; const show = () => { const it = b.whatif[w]; q(".scn").textContent = AR(w + 1) + ". " + it.s; q(".fb").textContent = ""; q(".nx").hidden = true;
     q(".ch").innerHTML = it.a.map((t, i) => `<button type="button" data-i="${i}">${t}</button>`).join("");
     q(".ch").querySelectorAll("button").forEach(btn => btn.onclick = () => { q(".ch").querySelectorAll("button").forEach(x => x.className = ""); const ok = +btn.dataset.i === it.ok;
-      btn.className = ok ? "good" : "bad"; q(".fb").style.color = ok ? "#2f8a4a" : "#c9694c"; q(".fb").textContent = ok ? it.y : it.n; if (ok) q(".nx").hidden = false; });
+      btn.className = ok ? "good" : "bad"; q(".fb").style.color = ok ? "#2f8a4a" : "#c9694c"; q(".fb").textContent = ok ? it.y : it.n; if (ok){ q(".nx").hidden = false; if (w === b.whatif.length - 1) ready(); } });
     q(".nx").textContent = w < b.whatif.length - 1 ? "الموقف التالي ←" : "من البداية ↺"; };
   q(".nx").onclick = () => { w = (w + 1) % b.whatif.length; show(); }; show();
 }
