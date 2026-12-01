@@ -151,6 +151,21 @@ button{cursor:pointer}
 .slip h3 small{font:500 13px var(--sans);color:var(--muted)}
 .slip textarea{width:100%;min-height:132px;margin-top:6px;border:0;resize:vertical;padding:0;font:400 17px/33px var(--sans);background:transparent repeating-linear-gradient(transparent 0 32px,var(--line) 32px 33px);background-attachment:local}
 .slip textarea:focus{outline:none}
+.slip.att{grid-column:1/-1}
+.attbar{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}
+.attbtn{display:inline-flex;align-items:center;gap:8px;border:2px dashed var(--c);background:transparent;color:var(--sea);border-radius:999px;padding:9px 16px 8px;font:700 15px var(--round);cursor:pointer}
+.attbtn:hover{background:var(--note)}
+.attbtn.rec{border-style:solid;background:var(--coral);border-color:var(--coral2);color:#fff}
+.attbtn svg{width:20px;height:20px}
+.atthint{font:400 13px/1.6 var(--sans);color:var(--muted);margin:4px 0 0}
+.attlist{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.attlist:empty{display:none}
+.ai{position:relative;background:var(--card);border-radius:10px;padding:6px;display:flex;align-items:center;gap:8px;max-width:100%}
+.ai img{width:92px;height:92px;object-fit:cover;border-radius:6px;display:block}
+.ai audio{height:38px;max-width:240px}
+.ai .nm{font:500 12px var(--sans);color:var(--muted);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai .del{position:absolute;top:-8px;left:-8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--err);color:#fff;font:700 16px/26px var(--sans);cursor:pointer}
+
 
 /* البطاقات */
 .cards{padding:10px 0 34px}
@@ -299,6 +314,18 @@ button{cursor:pointer}
   <div class="wrap in">
     <div class="slip" style="--c:var(--sun)"><h3><label for="fIdeas">أفكار للرسومات</label> <small>(اختياري)</small></h3><textarea id="fIdeas" maxlength="1500" placeholder="كيف تتخيّل أبطال قصتك والمكان؟"></textarea></div>
     <div class="slip" style="--c:var(--mint)"><h3><label for="fAbout">عرّفنا بنفسك</label> <small>(اختياري، لصفحة الكاتب)</small></h3><textarea id="fAbout" maxlength="600" placeholder="هواياتي، ولماذا كتبت هذه القصة…"></textarea></div>
+    <div class="slip att" style="--c:var(--coral)"><h3>صور وتسجيلات <small>(اختياري)</small></h3>
+      <p class="atthint">أرفق رسوماتك لقصتك، أو تسجيلًا صوتيًّا، كأن يروي جدّك أو جدّتك الحكاية بصوته.</p>
+      <div class="attbar">
+        <label class="attbtn" for="fImg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>أضف صورًا</label>
+        <label class="attbtn" for="fAud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>أضف ملفًّا صوتيًّا</label>
+        <button type="button" class="attbtn" id="recBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>سجّل الآن</span></button>
+      </div>
+      <input type="file" id="fImg" accept="image/*" multiple hidden>
+      <input type="file" id="fAud" accept="audio/*" hidden>
+      <p class="atthint">حتى ٦ صور، وحتى ٣ تسجيلات لا يزيد كلٌّ منها على ١٠ دقائق تقريبًا.</p>
+      <div class="attlist" id="attList"></div>
+    </div>
   </div>
 </section>
 
@@ -614,6 +641,83 @@ button{cursor:pointer}
   $("fab").onclick = function(){ pick(true); openBox(); };
   $("boxX").onclick = closeBox;
 
+
+  /* ---------------- المرفقات: صور وتسجيلات ---------------- */
+  var atts = [], MAXIMG = 6, MAXAUD = 3, MAXAUDB = 12 * 1024 * 1024;
+  function attMsg(t){ var m = $("msg"); m.className = t ? "msg err" : "msg"; m.textContent = t || ""; }
+  function renderAtts(){
+    var L = $("attList"); L.innerHTML = "";
+    atts.forEach(function(a, i){
+      var d = document.createElement("div"); d.className = "ai";
+      if (a.kind === "img"){ var im = new Image(); im.src = a.url; im.alt = "صورة مرفقة"; d.appendChild(im); }
+      else { var au = document.createElement("audio"); au.controls = true; au.src = a.url; d.appendChild(au); var n = document.createElement("span"); n.className = "nm"; n.textContent = a.name; d.appendChild(n); }
+      var x = document.createElement("button"); x.type = "button"; x.className = "del"; x.textContent = "×"; x.setAttribute("aria-label", "حذف المرفق");
+      x.onclick = function(){ URL.revokeObjectURL(a.url); atts.splice(i, 1); renderAtts(); };
+      d.appendChild(x); L.appendChild(d);
+    });
+  }
+  function count(k){ return atts.filter(function(a){ return a.kind === k; }).length; }
+  function shrink(file){
+    return new Promise(function(res, rej){
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function(){
+        var k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u);
+        c.toBlob(function(b){ b ? res(b) : rej(); }, "image/jpeg", .85);
+      };
+      im.onerror = function(){ URL.revokeObjectURL(u); rej(); };
+      im.src = u;
+    });
+  }
+  $("fImg").onchange = function(){
+    var fs = [].slice.call(this.files || []); this.value = "";
+    fs.forEach(function(f){
+      if (!/^image\//.test(f.type)) return;
+      if (count("img") >= MAXIMG){ attMsg("يمكنك إرفاق ٦ صور على الأكثر."); return; }
+      var slot = { kind:"img", name:f.name, blob:null, url:"" }; atts.push(slot);
+      shrink(f).then(function(b){ slot.blob = b; slot.url = URL.createObjectURL(b); renderAtts(); })
+        .catch(function(){ atts.splice(atts.indexOf(slot), 1); attMsg("تعذّر فتح إحدى الصور؛ جرّب صورة أخرى."); });
+    });
+  };
+  function addAudio(blob, name){
+    if (count("aud") >= MAXAUD){ attMsg("يمكنك إرفاق ٣ تسجيلات على الأكثر."); return; }
+    if (blob.size > MAXAUDB){ attMsg("التسجيل كبير جدًّا؛ اختر تسجيلًا أقصر (حتى ١٢ ميغابايت)."); return; }
+    attMsg(""); atts.push({ kind:"aud", name:name, blob:blob, url:URL.createObjectURL(blob) }); renderAtts();
+  }
+  $("fAud").onchange = function(){ var f = this.files && this.files[0]; this.value = ""; if (f && /^audio\//.test(f.type)) addAudio(f, f.name); };
+  /* التسجيل المباشر من المتصفح */
+  var rec = null, chunks = [], recT = null, recS = 0;
+  if (window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+    var rb = $("recBtn"), rl = rb.querySelector("span"); rb.hidden = false;
+    rb.onclick = function(){
+      if (rec && rec.state === "recording"){ rec.stop(); return; }
+      if (count("aud") >= MAXAUD){ attMsg("يمكنك إرفاق ٣ تسجيلات على الأكثر."); return; }
+      navigator.mediaDevices.getUserMedia({ audio:true }).then(function(st){
+        chunks = []; rec = new MediaRecorder(st);
+        rec.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+        rec.onstop = function(){
+          st.getTracks().forEach(function(t){ t.stop(); }); clearInterval(recT);
+          rb.classList.remove("rec"); rl.textContent = "سجّل الآن";
+          var type = rec.mimeType || "audio/webm";
+          addAudio(new Blob(chunks, { type:type }), "تسجيل " + (count("aud") + 1));
+        };
+        rec.start(); recS = 0; rb.classList.add("rec"); rl.textContent = "إيقاف ٠:٠٠";
+        recT = setInterval(function(){
+          recS++; var m = Math.floor(recS / 60), sec = recS % 60;
+          rl.textContent = "إيقاف " + (m + ":" + (sec < 10 ? "0" : "") + sec).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; });
+          if (recS >= 600) rec.stop();
+        }, 1000);
+      }).catch(function(){ attMsg("لم نتمكّن من استخدام الميكروفون؛ اسمح به من إعدادات المتصفح، أو أرفق ملفًّا صوتيًّا."); });
+    };
+  }
+  function toB64(blob){
+    return new Promise(function(res, rej){
+      var r = new FileReader(); r.onload = function(){ res(String(r.result).split(",")[1]); }; r.onerror = rej; r.readAsDataURL(blob);
+    });
+  }
+
   /* ---------------- الإرسال ---------------- */
   $("form").addEventListener("submit", function(e){
     e.preventDefault();
@@ -626,13 +730,23 @@ button{cursor:pointer}
     var data = { type:"story", hp:$("fHp").value, n:$("fName").value.trim(), g:$("fGrade").value, sc:$("fSchool").value.trim(),
       ti:$("fTitle").value.trim(), tx:$("fText").value.trim(), il:$("fIdeas").value.trim(), ab:$("fAbout").value.trim(),
       pn:$("fParent").value.trim(), pc:$("fContact").value.trim(), ok:true };
-    var btn = $("sendBtn"); btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
-    var body = JSON.stringify(data);
+    if (atts.some(function(a){ return !a.blob; })){ msg.className = "msg err"; msg.textContent = "انتظر لحظة حتى تجهز الصور، ثم أرسل."; return; }
+    if (rec && rec.state === "recording"){ msg.className = "msg err"; msg.textContent = "أوقف التسجيل أولًا، ثم أرسل."; return; }
+    var btn = $("sendBtn"); btn.disabled = true; btn.textContent = atts.length ? "جارٍ رفع المرفقات…" : "جارٍ الإرسال…";
     function fail(text){ btn.disabled = false; btn.textContent = "أرسل قصتك إلى الرف ←"; msg.className = "msg err"; msg.textContent = text; }
+    Promise.all(atts.map(function(a, i){
+      return toB64(a.blob).then(function(b){
+        var ext = a.kind === "img" ? "jpg" : ((a.blob.type.split("/")[1] || "webm").split(";")[0].replace("mpeg", "mp3").replace("x-m4a", "m4a"));
+        return { k:a.kind, t:(a.blob.type || "audio/webm").split(";")[0], n:(a.kind === "img" ? "صورة-" : "تسجيل-") + (i + 1) + "." + ext, b:b };
+      });
+    })).then(function(files){ if (files.length) data.f = files; post(); })
+      .catch(function(){ fail("تعذّرت قراءة أحد المرفقات؛ احذفه وحاول مرة أخرى."); });
+    function post(){
+    var body = JSON.stringify(data);
     fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:body })
       .then(function(r){ return r.json(); })
       .then(function(res){
-        if (res && res.ok) return done(res.ref);
+        if (res && res.ok) return done(res.ref, !!data.f && !("att" in res));
         fail("لم تُرسل القصة. تأكّد من الحقول وحاول مرة أخرى؛ مسوّدتك محفوظة.");
       })
       .catch(function(){
@@ -640,15 +754,17 @@ button{cursor:pointer}
           .then(function(){ done(""); })
           .catch(function(){ fail("تعذّر الاتصال. تأكّد من الإنترنت وحاول مرة أخرى؛ مسوّدتك محفوظة."); });
       });
+    }
   });
 
-  function done(ref){
+  function done(ref, lost){
     sent = true; clearTimeout(t); clearTimeout(savedT);
     try { localStorage.removeItem(DRAFT); } catch(e){}
     var title = esc($("fTitle").value.trim()), name = esc($("fName").value.trim().split(/\s+/)[0] || "");
     $("main").innerHTML = '<section class="done"><div class="wrap">' + document.querySelector(".lock").outerHTML
       + '<h1>وصلت قصتك' + (name ? ' يا ' + name : '') + '!</h1>'
       + '<p>«' + title + '» الآن عند المعلمة، تقرؤها وتراجعها قبل أن تأخذ مكانها على الرف.</p>'
+      + (lost ? '<p style="color:var(--err)">وصلت القصة، لكن الصور والتسجيلات لم تُحفظ هذه المرة؛ أخبر معلمتك لترسلها لها بطريقة أخرى.</p>' : '')
       + (ref ? '<div class="ref">' + esc(ref) + '</div><p>احتفظ برقم الطلب هذا إن أردت السؤال عن قصتك.</p>' : '')
       + '<p style="margin-top:22px"><a class="btn" href="./">العودة إلى المكتبة</a></p></div></section>';
     $("fab").style.display = "none";
