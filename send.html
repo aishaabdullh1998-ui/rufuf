@@ -142,6 +142,28 @@ button{cursor:pointer}
 .lads span{font-size:13px;color:var(--muted)}
 .empty{margin:0;font-size:14.5px;color:#4d4843;background:rgba(255,255,255,.65);border-radius:12px;padding:12px 14px}
 .fab{display:none}
+[hidden]{display:none!important}
+.pick{padding:34px 0 10px}
+.pick h2{font:800 30px/1.3 var(--round);color:var(--sea);margin:0 0 6px;text-align:center}
+.pick .sub{text-align:center;color:var(--muted);margin:0 0 22px}
+.shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sh{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:var(--paper);border-radius:22px;padding:22px 18px 20px;border:3px solid transparent;box-shadow:0 14px 26px -18px rgba(60,35,20,.55);transition:transform .2s,border-color .2s}
+.sh:hover{transform:translateY(-4px)}
+.sh:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.sh svg{width:120px;height:96px;display:block}
+.sh b{font:800 24px/1.3 var(--round);color:var(--c)}
+.sh span{font-size:15px;color:var(--muted);line-height:1.6}
+.sh.on{border-color:var(--c)}
+.chosen{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:var(--paper);border-radius:999px;padding:10px 18px;margin:0 auto;width:fit-content;max-width:100%;box-shadow:0 10px 20px -16px rgba(60,35,20,.6);font:700 17px var(--round)}
+.chosen i{font-style:normal;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.chosen button{border:0;background:var(--sandbg);border-radius:999px;padding:7px 14px;font:700 14px var(--sans);color:var(--sea);cursor:pointer}
+.gnote{background:#efe6f3;border-right:5px solid #7b4a7a;border-radius:10px;padding:10px 14px;margin:12px 0 4px;font-size:15px;line-height:1.7;color:#4a2f4a}
+form[data-shelf="g"] .desk .in{grid-template-columns:minmax(0,1fr)}
+form[data-shelf="g"] #box{display:none!important}
+.sh .tx{display:flex;flex-direction:column;gap:4px}
+body[data-shelf="g"] .fab,body:not([data-shelf]) .fab{display:none!important}
+.req{color:var(--err)}
+@media (max-width:760px){.shelves{grid-template-columns:minmax(0,1fr)}.sh{flex-direction:row;text-align:right;gap:14px;padding:14px 16px}.sh svg{width:80px;height:64px;flex:none}}
 
 /* أوراق إضافية */
 .extra{padding:4px 0 26px}
@@ -262,30 +284,46 @@ button{cursor:pointer}
 <text x="200" y="70" text-anchor="start" direction="rtl" style="font:800 46px 'Baloo Bhaijaan 2',sans-serif" fill="#165a63">أرسل قصتك</text>
 <text x="200" y="100" text-anchor="start" direction="rtl" style="font:600 15px Readex Pro,sans-serif" fill="#c9694c">من دفترك إلى الرف</text>
 </svg></h1>
-      <p>اكتب قصتك على هذا الدفتر، وما تكتبه يُحفظ وحده على جهازك. وإن احتجت تعبيرًا أجمل عن مشاعر أبطالك، فافتح صندوق التعبيرات.</p>
+      <p id="heroP">اختر الرفّ الذي ستذهب إليه حكايتك، ثم اكتبها على الدفتر. ما تكتبه يُحفظ وحده على جهازك.</p>
     </div>
     <ol class="steps" aria-label="الخطوات">
-      <li><i style="--c:var(--coral)">١</i>دفتر القصة</li>
-      <li><i style="--c:var(--wood)">٢</i>بطاقة الكاتب</li>
-      <li><i style="--c:var(--sea)">٣</i>إذن وليّ الأمر</li>
+      <li><i style="--c:var(--coral)">١</i><span id="st1">دفتر القصة</span></li>
+      <li><i style="--c:var(--wood)">٢</i><span id="st2">بطاقة الكاتب</span></li>
+      <li><i style="--c:var(--sea)">٣</i><span id="st3">إذن وليّ الأمر</span></li>
     </ol>
   </div>
 </section>
 
-<form id="form" novalidate>
+<section class="pick" id="pick">
+  <div class="wrap">
+    <div id="pickAll">
+      <h2>إلى أيّ رفٍّ تذهب حكايتك؟</h2>
+      <p class="sub">اختر الرفّ، فتتغيّر الأسئلة بحسب حكايتك.</p>
+      <div class="shelves">
+        <button type="button" class="sh" data-sh="s" style="--c:var(--coral2)"><svg viewBox="0 0 120 96" aria-hidden="true"><rect x="20" y="14" width="70" height="74" rx="6" fill="#fffaf0" stroke="#e98b6d" stroke-width="3"/><path d="M30 34h50M30 48h50M30 62h36" stroke="#d9c7a8" stroke-width="3" stroke-linecap="round"/><rect x="20" y="14" width="10" height="74" fill="#e98b6d"/><path d="M78 70 l26 -40 l8 5 l-26 40 l-10 6z" fill="#ffcf6e"/><path d="M104 30 l8 5 l3 -5 l-8 -5z" fill="#e98b6d"/></svg><span class="tx"><b>رفّ الطلاب</b><span>قصة كتبتُها أنا</span></span></button>
+        <button type="button" class="sh" data-sh="g" style="--c:#7b4a7a"><svg viewBox="0 0 120 96" aria-hidden="true"><path d="M20 90 q40 10 80 -4" stroke="#7a4220" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M42 62 L34 88 M84 60 L92 86" stroke="#7e4a28" stroke-width="5" stroke-linecap="round"/><path d="M40 60 Q62 52 88 58 L86 66 Q62 60 42 68z" fill="#c88a58"/><path d="M42 58 C36 40 38 18 50 8 M86 56 C92 40 92 18 82 8" stroke="#a8683e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 10 Q66 0 82 8" stroke="#a8683e" stroke-width="6" fill="none"/><path d="M58 56 V14 M66 56 V12 M74 56 V14" stroke="#c88a58" stroke-width="3"/><circle cx="66" cy="30" r="5" fill="#7b4a7a"/></svg><span class="tx"><b>حكايات الأجداد</b><span>حكاية رواها جدّي أو جدّتي، وأنا دوّنتها</span></span></button>
+        <button type="button" class="sh" data-sh="t" style="--c:var(--sea)"><svg viewBox="0 0 120 96" aria-hidden="true"><rect x="16" y="12" width="88" height="72" rx="8" fill="#f6ead4"/><path d="M16 36h88M16 60h88M45 12v72M75 12v72" stroke="#165a63" stroke-width="2" opacity=".4"/><rect x="18" y="14" width="25" height="20" fill="#cfe3e2"/><rect x="77" y="38" width="25" height="20" fill="#e98b6d" opacity=".7"/><rect x="47" y="62" width="26" height="20" fill="#ffcf6e" opacity=".8"/><circle cx="60" cy="48" r="14" fill="#c9694c"/><path d="M60 34 q4 -8 10 -6" stroke="#4f7a3a" stroke-width="3" fill="none"/></svg><span class="tx"><b>حكايات تربّي</b><span>حكاية تربوية بقلم معلّمة أو معلّم</span></span></button>
+      </div>
+    </div>
+    <div class="chosen" id="chosen" hidden><i id="chDot"></i><span>ترسل إلى: <span id="chName"></span></span><button type="button" id="chChange">غيّر الرفّ</button></div>
+  </div>
+</section>
+
+<form id="form" novalidate hidden>
 <section class="desk">
   <div class="wrap in">
     <div class="nb">
       <div class="pad">
-        <label class="lbl" for="fTitle">عنوان القصة <em>*</em></label>
+        <label class="lbl" for="fTitle"><span id="lTitle">عنوان القصة</span> <em>*</em></label>
         <input type="text" id="fTitle" maxlength="80" autocomplete="off" placeholder="اكتب العنوان هنا">
+        <p class="gnote" data-only="g">✍️ دوّن الحكاية <b>بكلمات الراوي ولهجته كما قالها تمامًا</b>، ولا تغيّر فيها شيئًا ولا تُضف. المعلّمة ستراجعها قبل النشر.</p>
         <div class="lines">
           <label class="lbl" for="fText" style="position:absolute;clip-path:inset(50%)">نص القصة</label>
           <textarea id="fText" placeholder="كان يا ما كان…"></textarea>
         </div>
         <div class="nbfoot">
           <span>عدد الكلمات: <b id="wc">٠</b></span>
-          <span class="hint">✨ اختر كلمة شعور في قصتك (مثل: خاف، فرح) لتظهر تعبيراتها</span>
+          <span class="hint" data-only="s t">✨ اختر كلمة شعور في قصتك (مثل: خاف، فرح) لتظهر تعبيراتها</span>
           <span><span id="saved" role="status"></span> <button type="button" class="tiny" id="saveBtn">حفظ المسوّدة</button></span>
         </div>
       </div>
@@ -312,10 +350,15 @@ button{cursor:pointer}
 
 <section class="extra">
   <div class="wrap in">
-    <div class="slip" style="--c:var(--sun)"><h3><label for="fIdeas">أفكار للرسومات</label> <small>(اختياري)</small></h3><textarea id="fIdeas" maxlength="1500" placeholder="كيف تتخيّل أبطال قصتك والمكان؟"></textarea></div>
-    <div class="slip" style="--c:var(--mint)"><h3><label for="fAbout">عرّفنا بنفسك</label> <small>(اختياري، لصفحة الكاتب)</small></h3><textarea id="fAbout" maxlength="600" placeholder="هواياتي، ولماذا كتبت هذه القصة…"></textarea></div>
+    <div class="slip" style="--c:var(--sun)" data-only="t"><h3><label for="fValue">القيمة التربوية</label> <em class="req">*</em></h3><input type="text" id="fValue" maxlength="80" placeholder="مثل: الكلمة الطيبة، الأمانة، احترام الدور" style="width:100%;border:0;border-bottom:2px dashed #d9c7a8;background:transparent;font:500 18px var(--sans);padding:8px 2px"></div>
+    <div class="slip" style="--c:var(--mint)" data-only="t"><h3><label for="fTalk">حوار مع البطل</label> <small>(اختياري)</small></h3><textarea id="fTalk" maxlength="1500" placeholder="أسئلة يطرحها البطل على القارئ بعد الحكاية، مثل: لو كنت مكاني، ماذا كنت ستقول؟"></textarea></div>
+    <div class="slip" style="--c:var(--coral)" data-only="t"><h3><label for="fWhatif">ماذا لو…؟</label> <small>(اختياري)</small></h3><textarea id="fWhatif" maxlength="1500" placeholder="مواقف قصيرة يختار فيها القارئ التصرّف الصحيح، مع الإجابة الصحيحة."></textarea></div>
+    <div class="slip" style="--c:var(--sun)" data-only="g"><h3><label for="fPlace">أين ومتى؟</label> <small>(اختياري)</small></h3><textarea id="fPlace" maxlength="300" placeholder="الولاية أو القرية التي حدثت فيها الحكاية، ومتى حدثت تقريبًا."></textarea></div>
+    <div class="slip" style="--c:var(--mint)" data-only="g"><h3><label for="fWords">كلمات من لهجة الراوي</label> <small>(اختياري)</small></h3><textarea id="fWords" maxlength="1000" placeholder="الكلمات التي قد لا يفهمها القرّاء ومعناها إن عرفته، مثل: الطويّ = البئر، وايد = كثير."></textarea></div>
+    <div class="slip" style="--c:var(--sun)" data-only="s t"><h3><label for="fIdeas">أفكار للرسومات</label> <small>(اختياري)</small></h3><textarea id="fIdeas" maxlength="1500" placeholder="كيف تتخيّل أبطال قصتك والمكان؟"></textarea></div>
+    <div class="slip" style="--c:var(--mint)" data-only="s t"><h3><label for="fAbout" id="lAbout">عرّفنا بنفسك</label> <small>(اختياري، لصفحة الكاتب)</small></h3><textarea id="fAbout" maxlength="600" placeholder="هواياتي، ولماذا كتبت هذه القصة…"></textarea></div>
     <div class="slip att" style="--c:var(--coral)"><h3>صور وتسجيلات <small>(اختياري)</small></h3>
-      <p class="atthint">أرفق رسوماتك لقصتك، أو تسجيلًا صوتيًّا، كأن يروي جدّك أو جدّتك الحكاية بصوته.</p>
+      <p class="atthint" id="attHint">أرفق رسوماتك لقصتك، أو تسجيلًا صوتيًّا.</p>
       <div class="attbar">
         <label class="attbtn" for="fImg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>أضف صورًا</label>
         <label class="attbtn" for="fAud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>أضف ملفًّا صوتيًّا</label>
@@ -333,19 +376,22 @@ button{cursor:pointer}
   <div class="wrap in">
     <div class="card lib">
       <div class="stamp" aria-hidden="true">مكتبة<br>رفوف</div>
-      <h2>بطاقة الكاتب</h2><p class="s">تُكتب على غلاف قصتك.</p>
-      <div class="row"><label for="fName">الاسم الثلاثي <em>*</em></label><input type="text" id="fName" maxlength="60" autocomplete="off"></div>
-      <div class="row"><label for="fGrade">الصف <em>*</em></label><select id="fGrade"><option value="">اختر الصف</option><option>الأول</option><option>الثاني</option><option>الثالث</option><option>الرابع</option><option>الخامس</option><option>السادس</option><option>السابع فما فوق</option></select></div>
-      <div class="row"><label for="fSchool">المدرسة</label><input type="text" id="fSchool" maxlength="80"></div>
+      <h2 id="c1T">بطاقة الكاتب</h2><p class="s" id="c1S">تُكتب على غلاف قصتك.</p>
+      <div class="row" data-only="g"><label for="fNarr">اسم الراوي <em>*</em></label><input type="text" id="fNarr" maxlength="60" autocomplete="off" placeholder="كما تحبّ أن يُكتب، مثل: جدّتي مريم"></div>
+      <div class="row" data-only="g"><label for="fRel">صلته بك <em>*</em></label><select id="fRel"><option value="">اختر</option><option>جدّي</option><option>جدّتي</option><option>جدّ أبي أو أمّي</option><option>جدّة أبي أو أمّي</option><option>من كبار السنّ في الحارة</option></select></div>
+      <div class="row"><label for="fName" id="lName">الاسم الثلاثي <em>*</em></label><input type="text" id="fName" maxlength="60" autocomplete="off"></div>
+      <div class="row" data-only="s g"><label for="fGrade">الصف <em>*</em></label><select id="fGrade"><option value="">اختر الصف</option><option>الأول</option><option>الثاني</option><option>الثالث</option><option>الرابع</option><option>الخامس</option><option>السادس</option><option>السابع فما فوق</option></select></div>
+      <div class="row"><label for="fSchool">المدرسة <em data-only="t">*</em></label><input type="text" id="fSchool" maxlength="80"></div>
+      <div class="row" data-only="t"><label for="fSubject">المادة</label><input type="text" id="fSubject" maxlength="60" placeholder="مثل: اللغة العربية"></div>
     </div>
     <div class="card ok">
-      <h2>إذن وليّ الأمر</h2><p class="s">لا تُنشر قصة دون موافقة وليّ الأمر.</p>
-      <div class="row"><label for="fParent">اسم وليّ الأمر <em>*</em></label><input type="text" id="fParent" maxlength="60"></div>
+      <h2 id="c2T">إذن وليّ الأمر</h2><p class="s" id="c2S">لا تُنشر قصة دون موافقة وليّ الأمر.</p>
+      <div class="row" data-only="s g"><label for="fParent">اسم وليّ الأمر <em>*</em></label><input type="text" id="fParent" maxlength="60"></div>
       <div class="row"><label for="fContact">رقم للتواصل</label><input type="tel" id="fContact" maxlength="20" inputmode="tel"></div>
       <p class="help">اختياري، ولا يظهر في الموقع.</p>
       <div class="consent" id="okBox">
         <input type="checkbox" id="fOk">
-        <label for="fOk">أوافق بصفتي وليّ أمر الطالب على إرسال هذه القصة إلى مكتبة رفوف، وعلى نشرها باسمه بعد مراجعة المعلمة، وأقرّ بأنها من تأليفه.</label>
+        <label for="fOk" id="lOk">أوافق بصفتي وليّ أمر الطالب على إرسال هذه القصة إلى مكتبة رفوف، وعلى نشرها باسمه بعد مراجعة المعلمة، وأقرّ بأنها من تأليفه.</label>
       </div>
     </div>
   </div>
@@ -356,7 +402,7 @@ button{cursor:pointer}
 <section class="send">
   <button class="btn coral" type="submit" id="sendBtn">أرسل قصتك إلى الرف ←</button>
   <span class="msg" id="msg" role="status" aria-live="polite"></span>
-  <p>تصل القصة إلى المعلمة لتراجعها قبل النشر.</p>
+  <p id="sendNote">تصل القصة إلى المعلمة لتراجعها قبل النشر.</p>
 </section>
 </form>
 </main>
@@ -377,10 +423,36 @@ button{cursor:pointer}
 (function(){
   /* رابط تطبيق Apps Script نفسه الذي يستقبل آراء القرّاء */
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbw__C-2zTYZRL9nQdgl6SVPvdLyyBSpgNZsAG8ZB5ftQ-ss8k1NxiHukOhCrTZj2Lc_9w/exec";
-  var DRAFT = "rufuf-story-draft-v1";
+  var DRAFT0 = "rufuf-story-draft-v1", DRAFT = DRAFT0, SH = "";
   var $ = function(id){ return document.getElementById(id); };
   var AR = function(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
-  var FIELDS = ["fName","fGrade","fSchool","fTitle","fText","fIdeas","fAbout","fParent","fContact"];
+  var FIELDS = ["fName","fGrade","fSchool","fTitle","fText","fIdeas","fAbout","fParent","fContact","fNarr","fRel","fPlace","fWords","fValue","fTalk","fWhatif","fSubject"];
+  var CFG = {
+    s:{ name:"رفّ الطلاب", c:"var(--coral2)", hash:"talib",
+        hero:"اكتب قصتك على هذا الدفتر، وما تكتبه يُحفظ وحده على جهازك. وإن احتجت تعبيرًا أجمل عن مشاعر أبطالك، فافتح صندوق التعبيرات.",
+        st:["دفتر القصة","بطاقة الكاتب","إذن وليّ الأمر"], title:"عنوان القصة", ph:"كان يا ما كان…",
+        c1:["بطاقة الكاتب","تُكتب على غلاف قصتك."], nameL:"الاسم الثلاثي", c2:["إذن وليّ الأمر","لا تُنشر قصة دون موافقة وليّ الأمر."],
+        ok:"أوافق بصفتي وليّ أمر الطالب على إرسال هذه القصة إلى مكتبة رفوف، وعلى نشرها باسمه بعد مراجعة المعلمة، وأقرّ بأنها من تأليفه.",
+        att:"أرفق رسوماتك لقصتك، أو تسجيلًا صوتيًّا.", about:"عرّفنا بنفسك",
+        req:["fTitle","fText","fName","fGrade","fParent"], okMsg:"نحتاج موافقة وليّ الأمر قبل الإرسال.",
+        btn:"أرسل قصتك إلى الرف ←", note:"تصل القصة إلى المعلمة لتراجعها قبل النشر.", word:"قصتك" },
+    g:{ name:"حكايات الأجداد", c:"#7b4a7a", hash:"ajdad",
+        hero:"اجلس قرب جدّك أو جدّتك، واستمع إلى حكاية من زمنهم، ثم دوّنها هنا كما رواها، بكلماته هو. ويمكنك أن ترفق تسجيلًا بصوته.",
+        st:["دفتر الحكاية","بطاقة الراوي","إذن الأسرة"], title:"عنوان الحكاية", ph:"اكتب ما رواه جدّك أو جدّتك كما قاله تمامًا…",
+        c1:["بطاقة الراوي","تُكتب على غلاف الحكاية: اسم من رواها، واسم من دوّنها."], nameL:"اسمك (المدوِّن)", c2:["إذن الأسرة","لا تُنشر حكاية دون موافقة وليّ الأمر والراوي."],
+        ok:"أوافق بصفتي وليّ أمر الطالب على إرسال هذه الحكاية إلى مكتبة رفوف ونشرها بعد مراجعة المعلمة، وقد وافق الراوي على نشر حكايته باسمه، وعلى نشر صوته إن أُرفق تسجيل.",
+        att:"أرفق تسجيلًا بصوت الراوي وهو يروي الحكاية، وصورًا قديمة إن وُجدت.", about:"",
+        req:["fTitle","fText","fNarr","fRel","fName","fGrade","fParent"], okMsg:"نحتاج موافقة الأسرة قبل الإرسال.",
+        btn:"أرسل الحكاية إلى رفّ الأجداد ←", note:"تصل الحكاية إلى المعلمة لتراجعها قبل النشر.", word:"الحكاية" },
+    t:{ name:"حكايات تربّي", c:"var(--sea)", hash:"tarbiya",
+        hero:"حوّلي موقفًا يوميًّا إلى حكاية تربوية، واقترحي حوارًا مع بطلها ومواقف «ماذا لو…؟» يختار فيها القارئ الصواب.",
+        st:["دفتر الحكاية","الدرس والحوار","بطاقة المعلّمة"], title:"عنوان الحكاية", ph:"في صباح يومٍ دراسي…",
+        c1:["بطاقة المعلّمة","تُكتب على غلاف الحكاية وصفحة الكاتبة."], nameL:"الاسم", c2:["الإقرار","تُنشر الحكاية بعد المراجعة."],
+        ok:"أقرّ بأن هذه الحكاية من تأليفي، وأوافق على نشرها باسمي في مكتبة رفوف بعد المراجعة.",
+        att:"أرفق رسوماتك أو صورًا تساعد في رسم الحكاية.", about:"نبذة عن الكاتب/ـة",
+        req:["fTitle","fText","fValue","fName","fSchool"], okMsg:"نحتاج إقرارك قبل الإرسال.",
+        btn:"أرسل الحكاية إلى رفّ حكايات تربّي ←", note:"تصل الحكاية إلى المراجِعة قبل النشر.", word:"حكايتك" }
+  };
   var words = function(v){ return (String(v).trim().match(/\S+/g) || []).length; };
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
 
@@ -388,13 +460,38 @@ button{cursor:pointer}
   var sent = false, t, savedT;
   function load(){ try { return JSON.parse(localStorage.getItem(DRAFT) || "null"); } catch(e){ return null; } }
   function save(show){
-    if (sent || !$("fName")) return;
+    if (sent || !SH || !$("fName")) return;
     var d = {}; FIELDS.forEach(function(k){ d[k] = $(k).value; }); d.fOk = $("fOk").checked; d.at = Date.now();
     try { localStorage.setItem(DRAFT, JSON.stringify(d)); if (show) flash(); } catch(e){}
   }
   function flash(){ $("saved").textContent = "✓ حُفظت"; clearTimeout(savedT); savedT = setTimeout(function(){ if ($("saved")) $("saved").textContent = ""; }, 2200); }
-  var d0 = load();
-  if (d0){ FIELDS.forEach(function(k){ if (d0[k] != null) $(k).value = d0[k]; }); $("fOk").checked = !!d0.fOk; }
+  function fill(){
+    FIELDS.forEach(function(k){ $(k).value = ""; }); $("fOk").checked = false;
+    var d0 = load();
+    if (d0){ FIELDS.forEach(function(k){ if (d0[k] != null) $(k).value = d0[k]; }); $("fOk").checked = !!d0.fOk; }
+    wc && $("wc") && ($("wc").textContent = AR(words($("fText").value)));
+  }
+  function setShelf(k, scroll){
+    var c = CFG[k]; if (!c) return;
+    if (SH && SH !== k) save(false);
+    SH = k; DRAFT = k === "s" ? DRAFT0 : DRAFT0 + "-" + k;
+    document.body.setAttribute("data-shelf", k); $("form").setAttribute("data-shelf", k);
+    [].forEach.call(document.querySelectorAll("[data-only]"), function(el){ el.hidden = el.getAttribute("data-only").split(" ").indexOf(k) < 0; });
+    $("heroP").textContent = c.hero; $("st1").textContent = c.st[0]; $("st2").textContent = c.st[1]; $("st3").textContent = c.st[2];
+    $("lTitle").textContent = c.title; $("fText").placeholder = c.ph;
+    $("c1T").textContent = c.c1[0]; $("c1S").textContent = c.c1[1]; $("c2T").textContent = c.c2[0]; $("c2S").textContent = c.c2[1];
+    $("lName").innerHTML = c.nameL + " <em>*</em>"; $("lOk").textContent = c.ok; $("attHint").textContent = c.att;
+    if (c.about) $("lAbout").textContent = c.about;
+    $("sendBtn").textContent = c.btn; $("sendNote").textContent = c.note;
+    $("pickAll").hidden = true; $("chosen").hidden = false; $("chName").textContent = c.name; $("chDot").style.background = c.c;
+    $("form").hidden = false;
+    fill();
+    try { history.replaceState(null, "", "#" + c.hash); } catch(e){}
+    if (scroll) $("pick").scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+  [].forEach.call(document.querySelectorAll(".sh"), function(b){ b.onclick = function(){ setShelf(b.getAttribute("data-sh"), true); }; });
+  $("chChange").onclick = function(){ save(false); $("form").hidden = true; $("chosen").hidden = true; $("pickAll").hidden = false; SH = ""; document.body.removeAttribute("data-shelf"); };
+  (function(){ var h = location.hash.replace("#",""); Object.keys(CFG).forEach(function(k){ if (CFG[k].hash === h) setShelf(k, false); }); })();
   $("form").addEventListener("input", function(e){
     if (e.target.classList) e.target.classList.remove("bad");
     clearTimeout(t); t = setTimeout(function(){ save(true); }, 700); wc();
@@ -722,18 +819,22 @@ button{cursor:pointer}
   $("form").addEventListener("submit", function(e){
     e.preventDefault();
     var msg = $("msg"); msg.className = "msg"; msg.textContent = "";
-    var miss = ["fTitle","fText","fName","fGrade","fParent"].filter(function(k){ return !$(k).value.trim(); });
+    var C = CFG[SH] || CFG.s;
+    var miss = C.req.filter(function(k){ return !$(k).value.trim(); });
     miss.forEach(function(k){ $(k).classList.add("bad"); });
     if (miss.length){ msg.className = "msg err"; msg.textContent = "أكمل الحقول المعلَّمة بالأحمر."; $(miss[0]).focus(); return; }
-    if (words($("fText").value) < 30){ msg.className = "msg err"; msg.textContent = "القصة قصيرة جدًا؛ اكتب ٣٠ كلمة على الأقل."; $("fText").focus(); return; }
-    if (!$("fOk").checked){ msg.className = "msg err"; msg.textContent = "نحتاج موافقة وليّ الأمر قبل الإرسال."; $("okBox").classList.add("bad"); $("fOk").focus(); return; }
+    if (words($("fText").value) < 30){ msg.className = "msg err"; msg.textContent = (SH === "s" ? "القصة" : "الحكاية") + " قصيرة جدًا؛ اكتب ٣٠ كلمة على الأقل."; $("fText").focus(); return; }
+    if (!$("fOk").checked){ msg.className = "msg err"; msg.textContent = C.okMsg; $("okBox").classList.add("bad"); $("fOk").focus(); return; }
     var data = { type:"story", hp:$("fHp").value, n:$("fName").value.trim(), g:$("fGrade").value, sc:$("fSchool").value.trim(),
       ti:$("fTitle").value.trim(), tx:$("fText").value.trim(), il:$("fIdeas").value.trim(), ab:$("fAbout").value.trim(),
-      pn:$("fParent").value.trim(), pc:$("fContact").value.trim(), ok:true };
+      pn:$("fParent").value.trim(), pc:$("fContact").value.trim(), ok:true, sh:SH,
+      nr:$("fNarr").value.trim(), rl:$("fRel").value, pl:$("fPlace").value.trim(), dw:$("fWords").value.trim(),
+      vl:$("fValue").value.trim(), tk:$("fTalk").value.trim(), wf:$("fWhatif").value.trim(), sb:$("fSubject").value.trim() };
+    if (SH === "t"){ data.g = "معلّم/ة"; data.pn = data.n; }
     if (atts.some(function(a){ return !a.blob; })){ msg.className = "msg err"; msg.textContent = "انتظر لحظة حتى تجهز الصور، ثم أرسل."; return; }
     if (rec && rec.state === "recording"){ msg.className = "msg err"; msg.textContent = "أوقف التسجيل أولًا، ثم أرسل."; return; }
     var btn = $("sendBtn"); btn.disabled = true; btn.textContent = atts.length ? "جارٍ رفع المرفقات…" : "جارٍ الإرسال…";
-    function fail(text){ btn.disabled = false; btn.textContent = "أرسل قصتك إلى الرف ←"; msg.className = "msg err"; msg.textContent = text; }
+    function fail(text){ btn.disabled = false; btn.textContent = C.btn; msg.className = "msg err"; msg.textContent = text; }
     Promise.all(atts.map(function(a, i){
       return toB64(a.blob).then(function(b){
         var ext = a.kind === "img" ? "jpg" : ((a.blob.type.split("/")[1] || "webm").split(";")[0].replace("mpeg", "mp3").replace("x-m4a", "m4a"));
@@ -747,7 +848,7 @@ button{cursor:pointer}
       .then(function(r){ return r.json(); })
       .then(function(res){
         if (res && res.ok) return done(res.ref, !!data.f && !("att" in res));
-        fail("لم تُرسل القصة. تأكّد من الحقول وحاول مرة أخرى؛ مسوّدتك محفوظة.");
+        fail("لم تُرسل " + (SH === "s" ? "القصة" : "الحكاية") + ". تأكّد من الحقول وحاول مرة أخرى؛ مسوّدتك محفوظة.");
       })
       .catch(function(){
         fetch(ENDPOINT, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:body })
@@ -762,8 +863,8 @@ button{cursor:pointer}
     try { localStorage.removeItem(DRAFT); } catch(e){}
     var title = esc($("fTitle").value.trim()), name = esc($("fName").value.trim().split(/\s+/)[0] || "");
     $("main").innerHTML = '<section class="done"><div class="wrap">' + document.querySelector(".lock").outerHTML
-      + '<h1>وصلت قصتك' + (name ? ' يا ' + name : '') + '!</h1>'
-      + '<p>«' + title + '» الآن عند المعلمة، تقرؤها وتراجعها قبل أن تأخذ مكانها على الرف.</p>'
+      + '<h1>وصلت ' + (CFG[SH] || CFG.s).word + (name ? ' يا ' + name : '') + '!</h1>'
+      + '<p>«' + title + '» الآن عند المعلمة، تقرؤها وتراجعها قبل أن تأخذ مكانها على ' + ((CFG[SH] || CFG.s).name.indexOf("رفّ") === 0 ? "" : "رفّ ") + (CFG[SH] || CFG.s).name + '.</p>'
       + (lost ? '<p style="color:var(--err)">وصلت القصة، لكن الصور والتسجيلات لم تُحفظ هذه المرة؛ أخبر معلمتك لترسلها لها بطريقة أخرى.</p>' : '')
       + (ref ? '<div class="ref">' + esc(ref) + '</div><p>احتفظ برقم الطلب هذا إن أردت السؤال عن قصتك.</p>' : '')
       + '<p style="margin-top:22px"><a class="btn" href="./">العودة إلى المكتبة</a></p></div></section>';
